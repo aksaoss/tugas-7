@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin | Data Akademik{% endblock %}
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="sidebar-heading">ADMIN PANEL</div>
+        <a class="sidebar-link active" href="{{ url_for('dashboard') }}"><span>▦</span> Dashboard</a>
+        <a class="sidebar-link" href="#form-tambah"><span>＋</span> Tambah Mata Kuliah</a>
+        <a class="sidebar-link" href="{{ url_for('index') }}"><span>◉</span> Lihat Profil</a>
+        <div class="sidebar-note">Sistem Informasi Akademik</div>
+    </aside>
+    <main class="admin-main">
+        <div class="dashboard-heading"><div><p class="eyebrow">RINGKASAN AKADEMIK</p><h1>Dashboard Admin</h1><p class="text-secondary mb-0">Pantau data mata kuliah dan ringkasan akademik.</p></div><a class="btn btn-outline-danger" href="{{ url_for('index') }}">Lihat Website</a></div>
+        <div class="row g-3 stat-grid">
+            <div class="col-md-4"><div class="admin-stat"><div class="admin-stat-icon">📚</div><p>Total Mata Kuliah</p><strong>{{ ringkasan.jumlah_mk }}</strong><small>Data yang tercatat</small></div></div>
+            <div class="col-md-4"><div class="admin-stat"><div class="admin-stat-icon">🎓</div><p>Total SKS</p><strong>{{ ringkasan.total_sks }}</strong><small>Akumulasi SKS</small></div></div>
+            <div class="col-md-4"><div class="admin-stat"><div class="admin-stat-icon">⭐</div><p>Indeks Prestasi Kumulatif</p><strong>{{ ringkasan.ipk }}</strong><small>Dari skala 4.00</small></div></div>
+        </div>
+        <section class="admin-table-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h2>Data Mata Kuliah</h2><p class="text-secondary mb-0">Tabel di bawah ditampilkan dari list Python pada app.py.</p></div><span class="badge text-bg-danger">{{ ringkasan.jumlah_mk }} data</span></div>
+            <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>No.</th><th>Kode</th><th>Nama Mata Kuliah</th><th>Semester</th><th>SKS</th><th>Nilai</th></tr></thead><tbody>
+                {% for mk in mata_kuliah %}<tr><td>{{ loop.index }}</td><td>{{ mk.kode }}</td><td>{{ mk.nama }}</td><td><span class="semester-pill">{{ mk.semester }}</span></td><td>{{ mk.sks }}</td><td><span class="badge {% if mk.nilai == 'A' %}badge-a{% elif mk.nilai == 'AB' %}badge-ab{% else %}badge-b{% endif %}">{{ mk.nilai }}</span></td></tr>{% endfor %}
+            </tbody></table></div>
+        </section>
+
+        <section class="admin-table-card mt-4" id="form-tambah">
+            <div class="mb-3">
+                <h2>Tambah Mata Kuliah</h2>
+                <p class="text-secondary mb-0">Form admin dengan validasi Flask-WTF dan perlindungan CSRF.</p>
+            </div>
+            <form method="POST" action="{{ url_for('tambah_mata_kuliah') }}" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ form.kode.label(class="form-label fw-semibold") }}
+                        {{ form.kode(class="form-control" + (" is-invalid" if form.kode.errors else ""), placeholder="Contoh: IF101") }}
+                        {% for error in form.kode.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-8">
+                        {{ form.nama.label(class="form-label fw-semibold") }}
+                        {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else ""), placeholder="Nama mata kuliah") }}
+                        {% for error in form.nama.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.semester.label(class="form-label fw-semibold") }}
+                        {{ form.semester(class="form-control" + (" is-invalid" if form.semester.errors else ""), placeholder="1-14", min="1", max="14") }}
+                        {% for error in form.semester.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.sks.label(class="form-label fw-semibold") }}
+                        {{ form.sks(class="form-control" + (" is-invalid" if form.sks.errors else ""), placeholder="1-6", min="1", max="6") }}
+                        {% for error in form.sks.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.nilai.label(class="form-label fw-semibold") }}
+                        {{ form.nilai(class="form-select" + (" is-invalid" if form.nilai.errors else "")) }}
+                        {% for error in form.nilai.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12">
+                        {{ form.submit(class="btn btn-danger px-4") }}
+                    </div>
+                </div>
+            </form>
+        </section>
+        <p class="dashboard-footnote">Catatan: data dashboard berasal dari variabel <code>daftar_mata_kuliah</code> di dalam <code>app.py</code>.</p>
+    </main>
+</div>
+{% endblock %}

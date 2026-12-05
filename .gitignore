@@ -1,0 +1,10 @@
+# Lingkungan virtual Python (ukuran besar dan spesifik per komputer)
+venv/
+.venv/
+
+# Cache bytecode Python
+__pycache__/
+*.py[cod]
+
+# Berkas konfigurasi rahasia (DILARANG keras di-push ke GitHub)
+.env

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Kontak | Profil Mahasiswa{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="admin-table-card">
+                <p class="eyebrow">HUBUNGI ADMINISTRATOR</p>
+                <h1 class="section-title">Form Kontak</h1>
+                <p class="text-secondary">Silakan isi form berikut untuk mengirimkan pertanyaan atau pesan.</p>
+                <form method="POST" action="{{ url_for('kontak') }}" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.nama.label(class="form-label fw-semibold") }}
+                        {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else ""), placeholder="Nama lengkap") }}
+                        {% for error in form.nama.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label fw-semibold") }}
+                        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="nama@email.com") }}
+                        {% for error in form.email.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.subjek.label(class="form-label fw-semibold") }}
+                        {{ form.subjek(class="form-control" + (" is-invalid" if form.subjek.errors else ""), placeholder="Subjek pesan") }}
+                        {% for error in form.subjek.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.pesan.label(class="form-label fw-semibold") }}
+                        {{ form.pesan(class="form-control" + (" is-invalid" if form.pesan.errors else ""), rows="5", placeholder="Tuliskan pesan minimal 10 karakter") }}
+                        {% for error in form.pesan.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                    </div>
+                    {{ form.submit(class="btn btn-danger px-4") }}
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

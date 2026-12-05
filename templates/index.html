@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Profil Mahasiswa | Data Akademik{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container"><div class="row align-items-center">
+        <div class="col-lg-8"><p class="mb-2">DATA AKADEMIK MAHASISWA</p><h1>Profil Mahasiswa</h1><div class="hero-line"></div>
+            <p class="mb-0">Informasi identitas dan riwayat nilai akademik mahasiswa dalam satu halaman.</p></div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0"><div class="fs-1">🎓</div><p class="mb-0">Semester 3</p></div>
+    </div></div>
+</section>
+<main class="container page-content">
+    <section id="profil"><div class="card profile-card"><div class="profile-header"><div class="row g-4 align-items-center">
+        <div class="col-md-8"><h2 class="profile-title">Zaky Aksa Kafa Billah</h2><p class="text-secondary mb-4">Mahasiswa Sistem dan Teknologi Informasi</p>
+            <div class="row g-4">
+                <div class="col-sm-6"><div class="info-label">NIM</div><div class="info-value">148250059</div></div>
+                <div class="col-sm-6"><div class="info-label">Program Studi</div><div class="info-value">Sistem dan Teknologi Informasi</div></div>
+                <div class="col-sm-6"><div class="info-label">Fakultas</div><div class="info-value">Fakultas Teknologi Elektro dan Informatika Cerdas</div></div>
+                <div class="col-sm-6"><div class="info-label">Semester</div><div class="info-value">Semester 3</div></div>
+            </div>
+        </div>
+        <div class="col-md-4"><div class="ipk-card text-center"><div class="ipk-label">INDEKS PRESTASI KUMULATIF</div><div class="ipk-number">{{ ringkasan.ipk }}</div><p class="mb-0">IPK Mahasiswa</p></div></div>
+    </div></div></div></section>
+
+    <section class="mt-5"><div class="row g-4">
+        <div class="col-md-4"><div class="stat-card"><div class="stat-icon">📚</div><div class="stat-number" id="totalMataKuliah">{{ ringkasan.jumlah_mk }}</div><p class="mb-0 text-secondary">Mata Kuliah</p></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="stat-icon">🎓</div><div class="stat-number" id="totalSKS">{{ ringkasan.total_sks }}</div><p class="mb-0 text-secondary">Total SKS</p></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-number" id="nilaiIPK">{{ ringkasan.ipk }}</div><p class="mb-0 text-secondary">IPK</p></div></div>
+    </div></section>
+
+    <section id="nilai" class="mt-5">
+        <h2 class="section-title">Nilai Mata Kuliah</h2><div class="section-line"></div>
+        <div class="kontrol-data mb-4"><div class="row g-3 align-items-end">
+            <div class="col-md-6"><label for="inputPencarian" class="form-label fw-bold">Cari Mata Kuliah</label><input type="search" id="inputPencarian" class="form-control" placeholder="Contoh: Basis Data"></div>
+            <div class="col-md-4"><label for="filterSemester" class="form-label fw-bold">Filter Semester</label><select id="filterSemester" class="form-select"><option value="semua">Semua Semester</option><option value="1">Semester 1</option><option value="2">Semester 2</option></select></div>
+            <div class="col-md-2"><button type="button" id="tombolTabel" class="btn btn-danger w-100">Sembunyikan Tabel</button></div>
+        </div></div>
+        <div class="table-container" id="wadahTabel"><div class="table-responsive"><table class="table table-bordered table-hover align-middle">
+            <thead><tr><th>No.</th><th>Kode</th><th>Mata Kuliah</th><th>Semester</th><th>SKS</th><th>Nilai</th><th>Nilai Mutu</th></tr></thead>
+            <tbody id="tabelMataKuliah">{% for mk in mata_kuliah %}<tr class="baris-hasil"><td>{{ loop.index }}</td><td>{{ mk.kode }}</td><td>{{ mk.nama }}</td><td>{{ mk.semester }}</td><td>{{ mk.sks }}</td><td><span class="badge {% if mk.nilai == 'A' %}badge-a{% elif mk.nilai == 'AB' %}badge-ab{% else %}badge-b{% endif %}">{{ mk.nilai }}</span></td><td>{{ '%.2f'|format(mk.sks * mk.bobot) }}</td></tr>{% endfor %}</tbody>
+            <tfoot><tr class="table-light fw-bold"><td colspan="4" class="text-end">Jumlah SKS</td><td>{{ ringkasan.total_sks }}</td><td colspan="2">-</td></tr></tfoot>
+        </table></div></div>
+        <div class="mt-4"><button type="button" id="tombolForm" class="btn btn-outline-danger">+ Tambah Mata Kuliah</button></div>
+        <div id="wadahForm" class="form-tambah mt-3 d-none">
+            <h5 class="fw-bold">Tambah Data Mata Kuliah</h5>
+            <p class="text-secondary">Data tambahan tampil pada tabel selama halaman ini terbuka.</p>
+            <form id="formMataKuliah" novalidate><div class="row g-3">
+                <div class="col-md-3"><label for="kode" class="form-label">Kode</label><input id="kode" class="form-control" required></div>
+                <div class="col-md-5"><label for="nama" class="form-label">Nama Mata Kuliah</label><input id="nama" class="form-control" required></div>
+                <div class="col-md-2"><label for="semester" class="form-label">Semester</label><select id="semester" class="form-select" required><option value="">Pilih</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+                <div class="col-md-2"><label for="sks" class="form-label">SKS</label><input id="sks" type="number" min="1" max="6" class="form-control" required></div>
+                <div class="col-md-3"><label for="nilai" class="form-label">Nilai</label><select id="nilai" class="form-select" required><option value="">Pilih nilai</option><option>A</option><option>AB</option><option>B</option></select></div>
+                <div class="col-md-9 d-flex align-items-end"><button class="btn btn-danger" type="submit">Simpan Mata Kuliah</button></div>
+            </div><p id="pesanForm" class="mt-3 mb-0 fw-bold" aria-live="polite"></p></form>
+        </div>
+    </section>
+    <section id="ipk" class="mt-5"><h2 class="section-title">Informasi IPK</h2><div class="section-line"></div><div class="row g-4">
+        <div class="col-md-7"><div class="table-container"><h5 class="fw-bold mb-3">Rekapitulasi Akademik</h5><table class="table table-striped mb-0"><tbody>
+            <tr><td>Total Mata Kuliah</td><td class="fw-bold">{{ ringkasan.jumlah_mk }} Mata Kuliah</td></tr><tr><td>Total SKS</td><td class="fw-bold">{{ ringkasan.total_sks }} SKS</td></tr><tr><td>Total Nilai Mutu</td><td class="fw-bold">{{ '%.2f'|format(ringkasan.total_mutu) }}</td></tr><tr><td>IPK</td><td><span class="badge bg-danger fs-6">{{ ringkasan.ipk }}</span></td></tr>
+        </tbody></table></div></div>
+        <div class="col-md-5"><div class="ipk-card"><div class="ipk-label">HASIL AKADEMIK</div><h3 class="mt-3">IPK</h3><div class="ipk-number">{{ ringkasan.ipk }}</div><p>Berdasarkan total {{ ringkasan.total_sks }} SKS dan total nilai mutu {{ '%.2f'|format(ringkasan.total_mutu) }}.</p><div class="progress mt-4" style="height:10px"><div class="progress-bar bg-info" role="progressbar" style="width: {{ (ringkasan.ipk|float / 4 * 100)|round(2) }}%"></div></div><small class="d-block mt-2">Skala 4.00</small></div></div>
+    </div></section>
+</main>
+{% endblock %}
